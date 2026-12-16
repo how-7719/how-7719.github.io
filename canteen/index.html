@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-TW"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>六二七營站點餐系統</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>body{font-family:-apple-system,"Noto Sans TC",sans-serif;background:#f8fafc}.tab.active{background:#1e293b;color:#fff}.hide-scrollbar::-webkit-scrollbar{display:none}</style>
+</head><body class="min-h-screen pb-32 text-slate-900">
+<header class="bg-white/90 backdrop-blur shadow-sm sticky top-0 z-40">
+<div class="max-w-5xl mx-auto px-4 py-4 flex justify-between items-center">
+<div class="flex items-center gap-3"><div id="initial" class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-black text-xl">?</div>
+<div class="flex items-center gap-2"><p id="uname" class="text-sm font-black">載入中</p><button onclick="editName()" class="text-indigo-600 text-xs font-bold bg-indigo-50 px-2 py-1 rounded">改名</button></div></div>
+<p id="totalTop" class="text-xl font-black text-indigo-600">$0</p></div>
+<div class="overflow-x-auto hide-scrollbar border-t bg-white"><div class="flex whitespace-nowrap px-4 py-3 gap-3" id="nav"></div></div>
+</header>
+<main class="max-w-5xl mx-auto p-4"><div id="menu" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+<p class="text-xs text-slate-400 mt-6 text-center">GitHub Pages 展示版：訂單存在本機瀏覽器，多人同步需另接 Firebase。</p></main>
+<div class="fixed bottom-0 left-0 right-0 bg-white/95 border-t p-5 z-40"><div class="max-w-5xl mx-auto flex justify-between items-center">
+<div><span id="count" class="text-xs font-black text-indigo-500 block">0 份點餐</span><span id="total" class="text-3xl font-black">$0</span></div>
+<button onclick="showSummary()" class="bg-indigo-600 text-white px-10 py-4 rounded-2xl font-black">查看清單</button></div></div>
+
+<div id="nameModal" class="fixed inset-0 bg-slate-900/90 z-[110] hidden flex items-center justify-center p-6">
+<div class="bg-white rounded-[2rem] w-full max-w-xs p-8 text-center"><h3 class="text-xl font-black mb-6">請輸入點餐姓名</h3>
+<input id="nameInput" maxlength="10" class="w-full bg-slate-50 border-2 rounded-2xl px-4 py-4 mb-6 text-center text-lg font-bold">
+<button onclick="saveName()" class="w-full bg-indigo-600 text-white py-4 rounded-2xl font-black">進入系統</button></div></div>
+
+<div id="customModal" class="fixed inset-0 bg-slate-900/80 z-[60] hidden flex items-end sm:items-center justify-center p-4">
+<div class="bg-white rounded-[2rem] w-full max-w-md p-8"><div class="flex justify-between mb-6"><h3 id="cTitle" class="text-2xl font-black"></h3><button onclick="closeCustom()" class="text-xl">✕</button></div>
+<div id="sizeBox" class="mb-6"><p class="text-xs font-black text-slate-400 mb-3">選擇大小</p><div id="sizeBtns" class="grid grid-cols-2 gap-3"></div></div>
+<div class="space-y-3 mb-8">
+<label class="flex justify-between p-4 bg-slate-50 rounded-2xl"><span class="font-bold">加蛋 +$13</span><input type="checkbox" id="egg" onchange="upd()" class="w-6 h-6"></label>
+<label id="kimchiRow" class="flex justify-between p-4 bg-slate-50 rounded-2xl"><span class="font-bold">加韓式泡菜 +$15</span><input type="checkbox" id="kimchi" onchange="upd()" class="w-6 h-6"></label>
+<label id="cheeseRow" class="flex justify-between p-4 bg-slate-50 rounded-2xl"><span class="font-bold">加起司 +$10</span><input type="checkbox" id="cheese" onchange="upd()" class="w-6 h-6"></label>
+</div><div class="flex justify-between items-center"><div class="font-bold text-slate-400">總額 <span id="cTotal" class="text-3xl font-black text-indigo-600">$0</span></div>
+<button id="confirmBtn" class="bg-indigo-600 text-white px-10 py-4 rounded-2xl font-black">確定送出</button></div></div></div>
+
+<div id="summaryModal" class="fixed inset-0 bg-slate-900/60 z-[55] hidden flex items-center justify-center p-4">
+<div class="bg-white rounded-[2rem] w-full max-w-xl max-h-[85vh] flex flex-col overflow-hidden">
+<div class="p-6 border-b flex justify-between"><h2 class="text-xl font-black">全體訂單</h2><div class="flex gap-3"><button onclick="resetOrders()" class="bg-red-50 text-red-600 text-xs font-black px-4 py-2 rounded-xl">清空</button><button onclick="closeSummary()" class="font-bold">✕</button></div></div>
+<div id="summary" class="p-6 overflow-y-auto flex-1"></div>
+<div class="p-6 border-t grid grid-cols-2 gap-4"><button onclick="copyText('summary')" class="bg-slate-900 text-white py-4 rounded-2xl font-black text-sm">複製總表</button><button onclick="copyText('detail')" class="border-2 border-slate-900 py-4 rounded-2xl font-black text-sm">複製明細</button></div>
+</div></div>
+
+<script>
+const menuData={
+"早餐系列":[{name:"豬肉蛋漢堡",price:45},{name:"香雞蛋漢堡",price:45},{name:"牛肉蛋漢堡",price:50},{name:"起士豬排蛋堡",price:60},{name:"卡拉雞腿蛋堡",price:60},{name:"紐澳良雞腿蛋堡",price:60},{name:"豬肉蛋土司",price:40},{name:"燒肉蛋土司",price:45},{name:"火腿蛋土司",price:35},{name:"鮪魚蛋土司",price:40},{name:"薯餅蛋土司",price:40},{name:"紐澳良雞腿土司",price:55},{name:"卡拉雞腿土司",price:55},{name:"巧克力厚片",price:25},{name:"奶酥厚片",price:25},{name:"花生厚片",price:25},{name:"草莓土司",price:20},{name:"玉米蛋餅",price:35},{name:"起司蛋餅",price:30},{name:"熱狗捲蛋",price:35},{name:"德式香腸卷",price:40},{name:"薯餅蛋餅",price:35},{name:"培根蛋餅",price:35},{name:"蘿蔔糕",price:30},{name:"煎餃",price:30},{name:"蔥抓蛋餅",price:30},{name:"抓餅全加(培根起司)",price:55}],
+"簡餐系列":[{name:"滷肉飯",price:35},{name:"雞絲飯",price:45},{name:"綜合蛋炒飯",price:65},{name:"大綜合招牌飯",price:70},{name:"紅燒嫩骨飯",price:80},{name:"排骨飯",price:80},{name:"紐澳良雞排飯",price:80},{name:"泰式椒麻雞飯",price:85},{name:"卡啦雞咖哩飯",price:90},{name:"香酥雞腿飯",price:85},{name:"香雞排飯",price:85},{name:"炒泡麵 (烏龍麵)",price:75}],
+"麵食系列":[{name:"肉燥麵",sizes:{小:40,大:50}},{name:"餛飩麵",sizes:{小:50,大:60}},{name:"酸辣湯麵",sizes:{小:55,大:65}},{name:"酸辣湯餃",price:55},{name:"紅燒嫩骨湯麵",price:70},{name:"手工水餃(10顆)",price:45},{name:"手工水餃(15顆)",price:67},{name:"燙青菜",price:30},{name:"肉骨茶麵 (限量)",price:95},{name:"咔啦雞咖哩烏龍麵",price:80}],
+"鍋燒系列":[{name:"鍋燒烏龍",sizes:{小:65,大:80}},{name:"鍋燒意麵",sizes:{小:65,大:80}},{name:"鍋燒雞絲",sizes:{小:65,大:80}},{name:"鍋燒冬粉",sizes:{小:65,大:80}},{name:"鍋燒泡麵",sizes:{小:65,大:80}}],
+"湯品系列":[{name:"貢丸湯",price:25},{name:"酸辣湯",price:30},{name:"餛飩湯",price:30},{name:"蛋花湯",price:25},{name:"魚丸湯",price:30}],
+"素食系列":[{name:"素食蛋炒飯",price:65},{name:"素鍋燒系列",price:65}],
+"點心系列":[{name:"香雞排",price:70},{name:"香酥雞腿",price:60},{name:"雞塊",price:35},{name:"薯餅(2入)",price:35},{name:"薯條",price:35},{name:"小肉豆",price:25},{name:"炸甜不辣",price:25},{name:"炸花枝丸",price:30}],
+"飲品系列":[{name:"紅茶",price:20},{name:"綠茶",price:20},{name:"冬瓜茶",price:20},{name:"四季春茶",price:20},{name:"豆漿",price:25},{name:"豆漿紅茶",price:25},{name:"奶茶",price:25},{name:"咖啡牛奶",price:30},{name:"檸檬青茶",price:30},{name:"百香綠茶",price:25},{name:"檸檬梅子",price:30},{name:"梅子可樂",price:25},{name:"冷泡茶 (無糖)",price:25},{name:"椰果奶茶",price:35},{name:"寒天奶茶",price:35},{name:"布丁奶茶",price:40},{name:"冬瓜鮮奶茶",price:40},{name:"冬瓜檸檬",price:30},{name:"鮮奶茶",price:40},{name:"綠茶多酚",price:35},{name:"多多綠茶",price:35},{name:"巧克力可可",price:40},{name:"甘蔗青茶",price:35},{name:"甘蔗檸檬",price:45}]
+};
+let cat="早餐系列", cur=null;
+let orders=JSON.parse(localStorage.getItem('canteen_orders')||'[]');
+const $=id=>document.getElementById(id);
+function saveOrders(){localStorage.setItem('canteen_orders',JSON.stringify(orders));renderTotals();}
+function renderTotals(){const t=orders.reduce((s,i)=>s+i.price,0);$('total').innerText='$'+t;$('totalTop').innerText='$'+t;$('count').innerText=orders.length+' 份點餐';}
+function setName(n){$('uname').innerText=n;$('initial').innerText=n.charAt(0);}
+function saveName(){const n=$('nameInput').value.trim();if(!n)return;localStorage.setItem('user_nick',n);setName(n);$('nameModal').classList.add('hidden');}
+function editName(){$('nameInput').value=localStorage.getItem('user_nick')||'';$('nameModal').classList.remove('hidden');}
+function renderNav(){$('nav').innerHTML=Object.keys(menuData).map(c=>`<button onclick="cat='${c}';renderNav();renderMenu()" class="tab px-5 py-2.5 rounded-xl text-xs font-black border ${c===cat?'active':'bg-white text-slate-400'}">${c}</button>`).join('');}
+function renderMenu(){
+$('menu').innerHTML=menuData[cat].map((item,idx)=>{
+let btn;
+if(["早餐系列","簡餐系列","麵食系列","鍋燒系列"].includes(cat)) btn=`<button onclick="openCustom(${idx})" class="w-full bg-slate-900 text-white py-4 rounded-2xl text-xs font-black">選擇並加料</button>`;
+else if(cat==="飲品系列") btn=`<div class="grid grid-cols-2 gap-2"><button onclick="add('${item.name}',${item.price})" class="bg-slate-900 text-white py-4 rounded-xl text-xs font-black">$${item.price}</button><button onclick="add('${item.name}',${item.price+10},'加雙Q')" class="bg-indigo-50 text-indigo-700 rounded-xl text-xs font-black">+雙Q</button></div>`;
+else btn=`<button onclick="add('${item.name}',${item.price})" class="w-full bg-slate-900 text-white py-4 rounded-2xl text-xs font-black">點餐 $${item.price}</button>`;
+return `<div class="bg-white p-5 rounded-3xl shadow-sm border"><h3 class="font-black text-lg mb-4">${item.name}</h3>${btn}</div>`;
+}).join('');
+}
+function add(name,price,note=''){orders.push({id:Date.now()+Math.random(),name,price,note,userName:localStorage.getItem('user_nick')||'匿名'});saveOrders();}
+function openCustom(idx){
+const item=menuData[cat][idx];cur={...item,basePrice:item.price||0,size:null};
+$('cTitle').innerText=item.name;$('egg').checked=$('kimchi').checked=$('cheese').checked=false;
+$('kimchiRow').style.display=cat==="鍋燒系列"?"flex":"none";
+$('cheeseRow').style.display=cat==="早餐系列"?"flex":"none";
+if(item.sizes){$('sizeBox').classList.remove('hidden');
+$('sizeBtns').innerHTML=Object.entries(item.sizes).map(([s,p])=>`<button onclick="pickSize('${s}',${p},this)" class="sizeBtn py-4 border-2 border-slate-100 rounded-2xl font-black">${s} $${p}</button>`).join('');
+}else $('sizeBox').classList.add('hidden');
+upd();$('customModal').classList.remove('hidden');
+}
+function pickSize(s,p,btn){cur.size=s;cur.basePrice=p;document.querySelectorAll('.sizeBtn').forEach(b=>b.classList.remove('border-indigo-600'));btn.classList.add('border-indigo-600');upd();}
+function upd(){
+if(!cur)return;let t=cur.basePrice;
+if($('egg').checked)t+=13;
+if($('kimchi').checked&&cat==="鍋燒系列")t+=15;
+if($('cheese').checked&&cat==="早餐系列")t+=10;
+$('cTotal').innerText='$'+t;
+const need=cur.sizes&&!cur.size;$('confirmBtn').disabled=!!need;$('confirmBtn').style.opacity=need?.3:1;
+$('confirmBtn').onclick=()=>{let notes=[];if(cur.size)notes.push(cur.size);if($('egg').checked)notes.push('加蛋');if($('kimchi').checked&&cat==="鍋燒系列")notes.push('加泡菜');if($('cheese').checked&&cat==="早餐系列")notes.push('加起司');add(cur.name,t,notes.join('+'));closeCustom();};
+}
+function closeCustom(){$('customModal').classList.add('hidden');}
+function showSummary(){
+$('summaryModal').classList.remove('hidden');
+if(!orders.length){$('summary').innerHTML='<p class="text-center py-10">空空如也</p>';return;}
+const sum={},per={};
+orders.forEach(i=>{const k=i.name+(i.note?'('+i.note+')':'');sum[k]=(sum[k]||0)+1;(per[i.userName]=per[i.userName]||{items:[],total:0}).items.push(i);per[i.userName].total+=i.price;});
+let h='<p class="text-xs font-black text-slate-400 mb-2">出餐匯總</p>'+Object.entries(sum).map(([n,c])=>`<div class="flex justify-between p-3 bg-slate-50 rounded-xl mb-1 font-bold"><span>${n}</span><span>x ${c}</span></div>`).join('');
+h+='<p class="text-xs font-black text-slate-400 mt-6 mb-2">個人明細</p>'+Object.entries(per).sort().map(([n,d])=>`<div class="p-4 rounded-xl mb-3 border"><div class="flex justify-between font-black"><span>${n}</span><span>$${d.total}</span></div>${d.items.map(i=>`<div class="flex justify-between text-sm text-slate-500 mt-1"><span>${i.name}${i.note?'('+i.note+')':''}</span><button onclick="removeOrder(${i.id})" class="text-red-500 underline">撤單</button></div>`).join('')}</div>`).join('');
+$('summary').innerHTML=h;
+}
+function removeOrder(id){orders=orders.filter(i=>i.id!==id);saveOrders();showSummary();}
+function closeSummary(){$('summaryModal').classList.add('hidden');}
+function resetOrders(){if(confirm('確定清空訂單？')){orders=[];saveOrders();showSummary();}}
+function copyText(type){
+let t=type==='summary'?'\n':'\n';
+if(type==='summary'){const s={};orders.forEach(i=>{const k=i.name+(i.note?'('+i.note+')':'');s[k]=(s[k]||0)+1;});Object.entries(s).forEach(([n,c])=>t+=`• ${n} x ${c}\n`);}
+else{const p={};orders.forEach(i=>{(p[i.userName]=p[i.userName]||{items:[],total:0}).items.push(i.name+(i.note?'('+i.note+')':''));p[i.userName].total+=i.price;});Object.entries(p).sort().forEach(([n,d])=>t+=`• ${n}: $${d.total} (${d.items.join(',')})\n`);}
+navigator.clipboard.writeText(t).then(()=>alert('已複製'));
+}
+const saved=localStorage.getItem('user_nick');
+if(saved)setName(saved);else $('nameModal').classList.remove('hidden');
+renderNav();renderMenu();renderTotals();
+</script></body></html>
