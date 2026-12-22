@@ -19,9 +19,9 @@ nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-con
 .seal{background:var(--red);color:#FFF8EC;width:46px;height:46px;border-radius:6px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font-family:"Noto Serif TC",serif;font-weight:900;letter-spacing:.18em;font-size:15px;box-shadow:inset 0 0 0 2px rgba(255,248,236,.35)}
 .brand b{font-family:"Noto Serif TC",serif;letter-spacing:.22em;font-size:19px}
 .brand small{display:block;color:var(--muted);letter-spacing:.3em;font-size:11px}
-.links{display:flex;gap:28px}
-.links a{text-decoration:none;letter-spacing:.22em;font-size:15px;padding-bottom:4px;border-bottom:2px solid transparent}
-.links a:hover{color:var(--red);border-color:var(--red)}
+.links{display:flex;gap:10px;flex-wrap:nowrap}
+.links a{text-decoration:none;letter-spacing:.18em;font-size:15px;white-space:nowrap;background:#A8322D;color:#FFF8EC;padding:9px 18px;border-radius:4px;font-weight:700}
+.links a:hover{background:#8F2925;color:#FFF8EC}
 /* 首頁主視覺 */
 .hero{min-height:88vh;display:flex;align-items:center;justify-content:center;gap:6vw;padding:70px 6vw;position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:auto -8% -22% -8%;height:58vh;opacity:.13;pointer-events:none;
@@ -94,7 +94,7 @@ footer p{color:#A99B85}
     <a href="#about">關於我</a>
     <a href="#works">作品</a>
     <a href="#skills">技能</a>
-    <a href="#contact">聯絡</a>
+    
   </div>
 </nav>
 
@@ -152,7 +152,6 @@ footer p{color:#A99B85}
 <footer id="contact">
   <span class="seal">閔皓</span>
   <p class="serif" style="letter-spacing:.3em;font-size:20px;color:#EDE4D3">楊閔皓</p>
-  <p><a href="https://github.com/how-7719">GitHub：github.com/how-7719</a></p>
   <p>© 2026 楊閔皓 · 個人作品集</p>
 </footer>
 
