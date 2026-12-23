@@ -138,6 +138,82 @@ footer p{color:#A99B85}
   .timeline{border-left:0;border-top:2px solid rgba(43,43,43,.35);margin:44px 0 0;padding:28px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
   .timeline div::before{left:0;top:-36px}
 }
+
+/* 水墨寫意版：白底、墨色、朱紅印章點綴 */
+:root{--paper:#FAFAF7;--ink:#222;--muted:#6B6B66;--red:#B03A2E;--teal:#5A6B6B;--gold:#9A8B6F;--card:#FFFFFF}
+body{background:linear-gradient(180deg,#FCFCFA,#F3F3EF)}
+h1,h2,.banner .v,.brand{font-family:"Ma Shan Zheng","Noto Serif TC",serif;font-weight:400;letter-spacing:.08em}
+nav{background:rgba(250,250,247,.88);border-bottom:1px solid rgba(34,34,34,.12);backdrop-filter:blur(10px)}
+.links a{background:transparent!important;color:var(--ink)!important;border:0!important;border-radius:0;box-shadow:none!important;letter-spacing:.28em;padding:8px 4px}
+.links a.active{color:var(--red)!important}
+.hero{position:relative}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:180px;pointer-events:none;opacity:.16;background:radial-gradient(ellipse at 15% 110%,#222 0 34%,transparent 62%),radial-gradient(ellipse at 48% 115%,#222 0 30%,transparent 60%),radial-gradient(ellipse at 82% 110%,#222 0 36%,transparent 64%)}
+.banner{border-bottom:1px solid rgba(34,34,34,.1)}
+.banner::before{opacity:.09}
+.work,.skill,.fact{border:1px solid rgba(34,34,34,.14)!important;box-shadow:none!important;border-radius:2px;background:rgba(255,255,255,.72)}
+.work:hover{box-shadow:0 18px 34px rgba(34,34,34,.08)!important}
+.btn,button{background:var(--red)}
+.tag{border-color:rgba(34,34,34,.2);color:var(--muted)}
+.cloud-div{color:#999;opacity:.5}
+footer{background:#222}
+
+/* 圖案加強：祥雲、水墨山、窗櫺、梅枝 */
+body{background:
+ radial-gradient(circle at 12% 8%,rgba(176,58,46,.06),transparent 22%),
+ radial-gradient(circle at 88% 22%,rgba(90,107,107,.10),transparent 26%),
+ repeating-linear-gradient(0deg,transparent 0 118px,rgba(34,34,34,.035) 118px 119px),
+ repeating-linear-gradient(90deg,transparent 0 118px,rgba(34,34,34,.035) 118px 119px),
+ linear-gradient(180deg,#FCFCFA,#F1F1EC)}
+.hero::before{content:"☁  ☁     ☁";position:absolute;top:26px;right:6vw;color:rgba(90,107,107,.22);font-size:44px;letter-spacing:36px}
+.hero::after{opacity:.26;height:240px}
+.banner{background:radial-gradient(ellipse at 80% 0%,rgba(176,58,46,.07),transparent 45%),radial-gradient(ellipse at 15% 100%,rgba(34,34,34,.08),transparent 55%)}
+section{position:relative}
+section::before{content:"❀";position:absolute;top:18px;right:4vw;color:rgba(176,58,46,.28);font-size:30px}
+.work{background:linear-gradient(160deg,rgba(255,255,255,.92),rgba(243,243,238,.82))}
+.cloud-div{font-size:26px;color:rgba(90,107,107,.55)}
+
+/* 中式夢核粒子方塊按鈕 */
+.dream-blocks{display:flex;gap:18px;flex-wrap:wrap;margin-top:34px;position:relative;z-index:2}
+.dream-block{position:relative;overflow:hidden;width:150px;height:150px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:#FFF8EC;background:linear-gradient(150deg,#1B1035,#3B0F2E 55%,#0E2A33);border:1px solid rgba(255,90,120,.55);box-shadow:0 0 22px rgba(255,45,95,.35),inset 0 0 24px rgba(0,229,255,.18);transition:transform .3s,box-shadow .3s}
+.dream-block:hover{transform:translateY(-6px) scale(1.03);box-shadow:0 0 36px rgba(255,45,95,.6),inset 0 0 30px rgba(0,229,255,.3)}
+.dream-block b{font-family:"Ma Shan Zheng",serif;font-size:30px;font-weight:400;text-shadow:0 0 12px rgba(255,90,120,.9)}
+.dream-block span{font-size:11px;letter-spacing:.32em;color:#8FF6FF;text-shadow:0 0 8px rgba(0,229,255,.9)}
+.dream-block i{position:absolute;width:5px;height:5px;border-radius:50%;background:#FFD166;box-shadow:0 0 10px #FFD166;animation:floatp 3.4s ease-in-out infinite}
+.dream-block i:nth-child(1){left:18%;top:22%}.dream-block i:nth-child(2){left:76%;top:18%;animation-delay:.7s;background:#FF5A78;box-shadow:0 0 10px #FF5A78}
+.dream-block i:nth-child(3){left:64%;top:74%;animation-delay:1.3s;background:#8FF6FF;box-shadow:0 0 10px #8FF6FF}
+.dream-block i:nth-child(4){left:24%;top:78%;animation-delay:1.9s}
+@keyframes floatp{0%,100%{transform:translateY(0);opacity:.55}50%{transform:translateY(-14px);opacity:1}}
+
+/* 中式夢核全站 */
+:root{--paper:#120A24;--ink:#FFF3E4;--muted:#C9B8E8;--red:#FF2D55;--teal:#00E5FF;--gold:#FFD166;--card:rgba(30,16,58,.72)}
+body{color:var(--ink);background:
+ radial-gradient(circle at 18% 6%,rgba(255,45,85,.34),transparent 26%),
+ radial-gradient(circle at 84% 14%,rgba(0,229,255,.26),transparent 28%),
+ radial-gradient(circle at 50% 62%,rgba(255,209,102,.14),transparent 34%),
+ repeating-linear-gradient(0deg,transparent 0 118px,rgba(0,229,255,.05) 118px 119px),
+ repeating-linear-gradient(90deg,transparent 0 118px,rgba(255,45,85,.05) 118px 119px),
+ linear-gradient(180deg,#160B2E,#0B0618 55%,#1B0B2E)}
+body::before{content:"🏮   🏮      🏮   🏮";position:fixed;top:64px;left:0;right:0;text-align:center;font-size:34px;letter-spacing:12vw;opacity:.75;pointer-events:none;z-index:0;filter:drop-shadow(0 0 14px rgba(255,45,85,.9))}
+nav{background:rgba(18,10,36,.82);border-bottom:1px solid rgba(255,45,85,.45)}
+.links a{color:#FFF3E4!important;text-shadow:0 0 10px rgba(0,229,255,.7)}
+.links a.active{color:#FFD166!important}
+h1,h2,h3,.banner .v{color:#FFF3E4;text-shadow:0 0 16px rgba(255,45,85,.65),0 0 34px rgba(0,229,255,.35)}
+.banner{background:radial-gradient(ellipse at 80% 0%,rgba(255,45,85,.22),transparent 48%),radial-gradient(ellipse at 15% 100%,rgba(0,229,255,.18),transparent 55%);border-bottom:1px solid rgba(0,229,255,.28)}
+.work,.skill-box,.fact{background:var(--card)!important;border:1px solid rgba(0,229,255,.38)!important;box-shadow:0 0 22px rgba(255,45,85,.18),inset 0 0 22px rgba(0,229,255,.08)!important;color:var(--ink);backdrop-filter:blur(8px)}
+.work p,.skill-box p{color:var(--muted)!important}
+.chip,.tag{border-color:rgba(255,209,102,.55);color:#FFD166;background:rgba(255,45,85,.1)}
+.timeline{border-color:rgba(0,229,255,.4)}
+.timeline p{color:var(--muted)}
+.cloud-div{color:#FF8FAB;text-shadow:0 0 14px rgba(255,45,85,.8)}
+footer{background:#0B0618;border-top:1px solid rgba(255,45,85,.4)}
+.hero::after{opacity:.35}
+
+/* 更多中式元素 */
+body::after{content:"🐉  ☁️  🌸  🏮  🪭  ☁️  🌸";position:fixed;bottom:18px;left:0;right:0;text-align:center;font-size:28px;letter-spacing:9vw;opacity:.55;pointer-events:none;z-index:0;filter:drop-shadow(0 0 12px rgba(0,229,255,.8))}
+.hero::before{content:"龍 ☁ 鳳 🌸 雲 🏮";color:rgba(255,209,102,.5);text-shadow:0 0 16px rgba(255,45,85,.8)}
+section::before{content:"🌸";opacity:.8;filter:drop-shadow(0 0 10px rgba(255,45,85,.9))}
+.banner::after{content:"福 祿 壽 喜";position:absolute;bottom:14px;left:0;right:0;text-align:center;letter-spacing:2.2em;color:rgba(255,209,102,.42);font-family:"Ma Shan Zheng",serif}
+.vertical{writing-mode:horizontal-tb!important;letter-spacing:.06em;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -152,8 +228,8 @@ footer p{color:#A99B85}
   <a class="brand" href="#top"><span class="seal">閔皓</span><span><b>楊閔皓</b><small>PERSONAL PORTFOLIO</small></span></a>
   <div class="links">
     <a href="#about">關於我</a>
-    <a href="#works">作品</a>
     <a href="#skills">技能</a>
+    <a href="#works">作品</a>
     
   </div>
 </nav>
@@ -165,8 +241,13 @@ footer p{color:#A99B85}
     <h1>楊閔皓</h1>
     <p>今年 20 歲，家住台中，就讀空軍官校。我是一個蠻內向的人，MBTI 是 INFP，平常喜歡聽音樂，最近正在研究怎麼賺錢，也在學習把 AI 工具變成自己的助力。</p>
     <a class="btn" href="#works">觀看作品</a>
+    <div class="dream-blocks">
+<a class="dream-block" href="#about"><i></i><i></i><i></i><i></i><b>關於我</b><span>ABOUT</span></a>
+<a class="dream-block" href="#skills"><i></i><i></i><i></i><i></i><b>技能</b><span>SKILLS</span></a>
+<a class="dream-block" href="#works"><i></i><i></i><i></i><i></i><b>作品</b><span>WORKS</span></a>
+</div>
   </div>
-  <div class="vertical">把工具變成<span class="red">自己的助力</span></div>
+  <div class="vertical">Don't half ass it</div>
 </header>
 
 <div class="banner"><div class="v">關於我</div><div class="sub">ABOUT</div></div>
@@ -195,6 +276,18 @@ footer p{color:#A99B85}
 </section>
 
 <div class="cloud-div">☁ ☁ ☁</div>
+<div class="banner"><div class="v">技能與工具</div><div class="sub">SKILLS</div></div>
+<!-- 技能 -->
+<section id="skills" class="reveal">
+  <div class="sec-head"><div class="eyebrow">SKILLS</div><h2>技能與工具</h2></div>
+  <div class="skills">
+    <article class="skill-box"><h3>AI 工具</h3><div class="chips"><span class="chip">Gemini</span><span class="chip">ChatGPT</span><span class="chip">Muse</span><span class="chip">提示詞設計</span><span class="chip">AI 原型開發</span></div></article>
+    <article class="skill-box"><h3>學歷經歷</h3><p style="color:var(--muted)">台中市新光國小<br>高雄市中正預校國中部、高中部<br>空軍官校航空管理學系三年級<br>榮譽事蹟：尚無正式獎項，持續累積中</p></article>
+    <article class="skill-box"><h3>生活興趣</h3><div class="chips"><span class="chip">聽音樂</span><span class="chip">研究賺錢</span><span class="chip">烹飪</span><span class="chip">說話的藝術</span></div></article>
+  </div>
+</section>
+
+<div class="cloud-div">☁ ☁ ☁</div>
 <div class="banner"><div class="v">專案與作品</div><div class="sub">WORKS</div></div>
 <!-- 4. 內容展示 -->
 <section id="works" class="reveal">
@@ -204,18 +297,6 @@ footer p{color:#A99B85}
     <article class="work"><div class="no">其二</div><h3>💰 記帳軟體</h3><p>記錄收入支出、每月分類與存錢目標距離，把記帳變成看得懂、能調整。</p><a href="https://how-7719.github.io/my-budget-app/">開啟 App →</a></article>
     <article class="work"><div class="no">其三</div><h3>🎙️ 語音系統</h3><p>雙 AI 語音／打字提醒助手，探索用聲音互動完成提醒與日常協助。</p><a href="https://how-7719.github.io/voice-reminder-app/">開啟 App →</a></article>
     <article class="work"><div class="no">其四</div><h3>🤖 AI 助理實驗</h3><p>串接 AI 模型與網頁介面，理解提示詞、API 與產品原型之間的關係。</p><a href="https://how-7719.github.io/my-ai-assistant/">開啟 App →</a></article>
-  </div>
-</section>
-
-<div class="cloud-div">☁ ☁ ☁</div>
-<div class="banner"><div class="v">技能與工具</div><div class="sub">SKILLS</div></div>
-<!-- 技能 -->
-<section id="skills" class="reveal">
-  <div class="sec-head"><div class="eyebrow">SKILLS</div><h2>技能與工具</h2></div>
-  <div class="skills">
-    <article class="skill-box"><h3>AI 工具</h3><div class="chips"><span class="chip">Gemini</span><span class="chip">ChatGPT</span><span class="chip">Muse</span><span class="chip">提示詞設計</span><span class="chip">AI 原型開發</span></div></article>
-    <article class="skill-box"><h3>學歷經歷</h3><p style="color:var(--muted)">台中市新光國小<br>高雄市中正預校國中部、高中部<br>空軍官校航空管理學系三年級<br>榮譽事蹟：尚無正式獎項，持續累積中</p></article>
-    <article class="skill-box"><h3>生活興趣</h3><div class="chips"><span class="chip">聽音樂</span><span class="chip">研究賺錢</span><span class="chip">烹飪</span><span class="chip">說話的藝術</span></div></article>
   </div>
 </section>
 
@@ -230,7 +311,7 @@ footer p{color:#A99B85}
 /* 捲動緩慢淡入 */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-const secs=['about','works','skills'];
+const secs=['about','skills','works'];
 addEventListener('scroll',()=>{let cur='about';secs.forEach(id=>{const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<innerHeight*.45)cur=id});
 document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur))},{passive:true});
 </script>
