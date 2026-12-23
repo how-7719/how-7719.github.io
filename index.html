@@ -133,6 +133,11 @@ footer p{color:#A99B85}
   nav{padding-left:max(6vw,calc((100vw - 1180px)/2));padding-right:max(6vw,calc((100vw - 1180px)/2))}
   .banner{max-width:1180px;margin:0 auto}
 }
+
+@media(min-width:821px){
+  .timeline{border-left:0;border-top:2px solid rgba(43,43,43,.35);margin:44px 0 0;padding:28px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+  .timeline div::before{left:0;top:-36px}
+}
 </style>
 </head>
 <body>
