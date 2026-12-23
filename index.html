@@ -51,6 +51,27 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
  .timeline{grid-template-columns:repeat(4,1fr);border-left:0;border-top:1px solid #C5A059;padding:24px 0 0;display:grid}
  .timeline div::before{left:0;top:-31px}
 }
+
+/* 背景圖案＋互動 */
+body{background:#0D0E11 radial-gradient(circle at 15% 20%,rgba(197,160,89,.14),transparent 28%),radial-gradient(circle at 85% 75%,rgba(166,58,50,.12),transparent 30%),repeating-radial-gradient(circle at 90% 12%,transparent 0 46px,rgba(197,160,89,.07) 47px 48px),repeating-linear-gradient(45deg,rgba(232,228,217,.018) 0 2px,transparent 2px 14px)}
+main{position:relative}
+.interact{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+.interact button{cursor:pointer;background:#16191D;color:#E8E4D9;border:1px solid #2A2E35;border-radius:999px;padding:10px 22px;letter-spacing:.16em}
+.interact button:hover{border-color:#C5A059;box-shadow:0 0 16px rgba(197,160,89,.35)}
+#fx{font-size:44px;min-height:58px;margin-top:14px;transition:.4s}
+.spin{animation:spin 1.6s ease}
+@keyframes spin{to{transform:rotate(720deg)}}
+.flicker{animation:flick 1s ease infinite alternate}
+@keyframes flick{from{opacity:.55;filter:brightness(.8)}to{opacity:1;filter:brightness(1.35)}}
+
+/* 圖案裝飾 */
+.card::after{content:"🧭";position:absolute;right:16px;top:12px;font-size:26px;opacity:.55}
+#skills .card:nth-child(1)::after{content:"🛠️"}#skills .card:nth-child(2)::after{content:"🎵"}
+.works .card:nth-child(1)::after{content:"🍱"}.works .card:nth-child(2)::after{content:"🧮"}
+.works .card:nth-child(3)::after{content:"🎙️"}.works .card:nth-child(4)::after{content:"🤖"}
+h2::after{content:"  🏮🕯️🏮";font-size:22px}
+.timeline b::before{content:"⚰️ "}
+footer::before{content:"🧭 🏮 符 🕯️ ⚰️";display:block;width:100%;text-align:center;font-size:26px;letter-spacing:.6em;opacity:.7}
 </style></head><body>
 <nav><div><span class="seal">皓</span> 楊閔皓檔案卷</div><div><a href="#about" data-page="about">關於我</a><a href="#skills" data-page="skills">技能</a><a href="#works" data-page="works">作品</a></div></nav>
 <header class="hero"><div>
@@ -77,7 +98,28 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
 <div><b>國中階段｜高雄市中正預校 · 國中部</b></div>
 <div><b>高中階段｜高雄市中正預校 · 高中部</b></div>
 <div class="now"><b>大學階段 · 現在｜空軍官校 · 航空管理學系三年級</b></div>
-</div></div></div></section>
+</div><div class="card" style="margin-top:26px"><h3>僵屍跳跳 · 墓道小遊戲</h3><p style="color:#9A9B9F">↑ 跳躍　↓ 蹲下　躲開飛箭、浮符與地上的蠟燭。手機點畫面左半蹲、右半跳。</p>
+<canvas id="game" width="900" height="260" style="width:100%;background:linear-gradient(180deg,#12151A,#0D0E11);border:1px solid #2A2E35;border-radius:12px"></canvas>
+<div style="display:flex;gap:12px;margin-top:12px"><button id="startGame" class="btn" style="background:none;cursor:pointer">開始遊戲</button><span id="score">分數 0</span></div></div>
+<script>
+(()=>{const c=document.getElementById('game'),x=c.getContext('2d');let run=false,score=0,frame=0,obs=[],py=190,vy=0,duck=false;
+function reset(){score=0;frame=0;obs=[];py=190;vy=0;run=true}
+document.getElementById('startGame').onclick=reset;
+addEventListener('keydown',e=>{if(e.key==='ArrowUp'&&py>=190)vy=-13;if(e.key==='ArrowDown')duck=true});
+addEventListener('keyup',e=>{if(e.key==='ArrowDown')duck=false});
+c.onclick=e=>{const r=c.getBoundingClientRect();if((e.clientX-r.left)>r.width/2&&py>=190)vy=-13;else{duck=true;setTimeout(()=>duck=false,350)}};
+function loop(){requestAnimationFrame(loop);x.clearRect(0,0,900,260);
+x.strokeStyle='#C5A059';x.beginPath();x.moveTo(0,232);x.lineTo(900,232);x.stroke();
+x.font='44px serif';const zh=duck?30:52;x.fillText('🧟',70,py+zh-10);
+if(!run){x.fillStyle='#E8E4D9';x.font='24px sans-serif';x.fillText('按開始遊戲',390,120);return}
+frame++;score++;document.getElementById('score').textContent='分數 '+Math.floor(score/10);
+vy+=0.7;py=Math.min(190,py+vy);
+if(frame%95===0){const t=['🏹','符','🕯️'][Math.floor(Math.random()*3)];obs.push({x:920,t,y:t==='🏹'?150:t==='符'?120:205})}
+obs.forEach(o=>o.x-=6);obs=obs.filter(o=>o.x>-50);
+obs.forEach(o=>{x.font=o.t==='符'?'34px serif':'36px serif';x.fillStyle=o.t==='符'?'#E8C98A':'#fff';x.fillText(o.t,o.x,o.y);
+const top=py,bottom=py+zh;if(o.x>70&&o.x<115&&o.y>top&&o.y<bottom+25){run=false;x.fillStyle='#A63A32';x.font='30px sans-serif';x.fillText('被抓到了！分數 '+Math.floor(score/10),340,110)}});
+}loop()})();
+</script></div></div></section>
 
 <section class="page" id="skills"><div class="eyebrow">SKILLS</div><h2>器物志</h2><p style="color:#9A9B9F">工具與興趣。</p>
 <div class="grid2" style="grid-template-columns:1fr 1fr">
@@ -100,4 +142,6 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
 function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('show',p.id===id));document.querySelectorAll('.plaque').forEach(b=>b.classList.toggle('active',b.dataset.page===id));history.replaceState(null,'','#'+id)}
 document.querySelectorAll('[data-page]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();show(el.dataset.page);document.querySelector('main').scrollIntoView({behavior:'smooth'})}));
 const h=location.hash.slice(1);if(['about','skills','works'].includes(h))show(h);
+</script><script>
+document.querySelectorAll('.interact button').forEach(b=>b.onclick=()=>{const f=document.getElementById('fx');f.textContent=b.dataset.fx+' '+b.dataset.fx+' '+b.dataset.fx;f.className=b.dataset.fx==='🧭'?'spin':'flicker'});
 </script></body></html>
