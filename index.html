@@ -60,6 +60,10 @@ body{display:grid;place-items:center;min-height:100dvh;background:radial-gradien
 .dy-dot{flex:none;width:14px;height:14px;margin-top:5px;border-radius:50%;background:#fe2c55;box-shadow:0 0 0 5px rgba(254,44,85,.22)}
 .dy-work{display:flex;gap:14px;align-items:center;padding:15px 16px;margin-top:11px;border-radius:18px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15)}
 .dy-num{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-weight:900;background:linear-gradient(135deg,#25f4ee,#fe2c55)}
+a.dy-work{text-decoration:none;color:#fff;cursor:pointer;transition:transform .15s,border-color .15s}
+a.dy-work:active{transform:scale(.98)}
+a.dy-work:hover{border-color:rgba(37,244,238,.7)}
+.dy-go{margin-left:auto;flex:none;font-size:18px;font-weight:900;color:#25f4ee}
 .dy-work b{font-size:16px}.dy-work p{margin:3px 0 0;font-size:13px;color:rgba(255,255,255,.8);line-height:1.45}
 .dy-hint{position:absolute;left:50%;bottom:160px;transform:translateX(-50%);text-align:center;font-size:13px;font-weight:800;animation:dyHint 1.6s ease-in-out infinite;text-shadow:0 1px 8px #000}
 .dy-dots{position:absolute;left:16px;top:50%;z-index:5;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px}
@@ -126,12 +130,12 @@ body{display:grid;place-items:center;min-height:100dvh;background:radial-gradien
         <div class="dy-anim dy-kicker">MY WORKS</div>
         <h2 class="dy-anim dy-h2">作品集</h2>
         <div class="dy-anim">
-          <div class="dy-work"><div class="dy-num">01</div><div><b>熱食部點餐系統</b><p>分類菜單、加料選項、訂單統計</p></div></div>
-          <div class="dy-work"><div class="dy-num">02</div><div><b>個人記帳網頁</b><p>收入支出、每月分類、存錢目標距離</p></div></div>
-          <div class="dy-work"><div class="dy-num">03</div><div><b>語音系統</b><p>雙 AI 語音／打字提醒助手</p></div></div>
-          <div class="dy-work"><div class="dy-num">04</div><div><b>AI 助理實驗</b><p>串接 AI 模型與網頁介面</p></div></div>
+          <a class="dy-work" href="https://how-7719.github.io/canteen/" target="_blank" rel="noopener"><div class="dy-num">01</div><div><b>熱食部點餐系統</b><p>分類菜單、加料選項、訂單統計</p></div><span class="dy-go">›</span></a>
+          <a class="dy-work" href="https://how-7719.github.io/my-budget-app/" target="_blank" rel="noopener"><div class="dy-num">02</div><div><b>個人記帳網頁</b><p>收入支出、每月分類、存錢目標距離</p></div><span class="dy-go">›</span></a>
+          <a class="dy-work" href="https://how-7719.github.io/voice-reminder-app/" target="_blank" rel="noopener"><div class="dy-num">03</div><div><b>語音系統</b><p>雙 AI 語音／打字提醒助手</p></div><span class="dy-go">›</span></a>
+          <a class="dy-work" href="https://how-7719.github.io/my-ai-assistant/" target="_blank" rel="noopener"><div class="dy-num">04</div><div><b>AI 助理實驗</b><p>串接 AI 模型與網頁介面</p></div><span class="dy-go">›</span></a>
         </div>
-        <div class="dy-caption"><b>@m_ing_1919</b><br>這些都是從日常需求裡，慢慢做出來的。</div>
+        <div class="dy-caption"><b>@m_ing_1919</b><br>這些都是從日常需求裡，慢慢做出來的。點卡片就能打開。</div>
       </section>
 
       <section class="dy-page" data-label="05 · 結尾" style="background:radial-gradient(circle at 50% 28%,rgba(254,44,85,.5),transparent 45%),radial-gradient(circle at 50% 85%,rgba(37,244,238,.35),transparent 45%),#000;text-align:center;align-items:center;padding-right:24px">
