@@ -216,6 +216,27 @@ section::before{content:"🌸";opacity:.8;filter:drop-shadow(0 0 10px rgba(255,4
 .vertical{writing-mode:horizontal-tb!important;letter-spacing:.06em;white-space:nowrap}
 @media(min-width:821px){.dream-blocks{flex-direction:row!important;width:100%;max-width:560px}.dream-block{width:auto}}
 @media(min-width:821px){.hero>div:first-child{flex:1;min-width:520px}}
+
+/* 中式恐怖 */
+:root{--paper:#0D1210;--ink:#D8D2C4;--muted:#8A948C;--red:#8E2323;--teal:#5F7A6E;--gold:#A68A56;--card:rgba(20,28,24,.86)}
+body{color:var(--ink);background:radial-gradient(ellipse at 50% -10%,rgba(190,200,180,.16),transparent 42%),radial-gradient(circle at 82% 18%,rgba(142,35,35,.18),transparent 26%),repeating-linear-gradient(0deg,transparent 0 92px,rgba(216,210,196,.035) 92px 93px),linear-gradient(180deg,#141B17,#090D0B 55%,#101511)}
+body::before{content:"🕯️        🕯️";opacity:.55;filter:drop-shadow(0 0 16px rgba(255,190,90,.8))}
+body::after{content:"符  ☁  燭  ☁  符";color:rgba(216,210,196,.35);filter:none}
+nav{background:rgba(10,14,12,.9);border-bottom:1px solid rgba(166,138,86,.35)}
+.links a{color:#D8D2C4!important;text-shadow:none}.links a.active{color:#C9A86A!important}
+h1,h2,h3,.banner .v{color:#E6DFCE;text-shadow:0 2px 18px rgba(0,0,0,.8)}
+.banner{background:radial-gradient(ellipse at 50% 0%,rgba(190,200,180,.12),transparent 50%),linear-gradient(180deg,rgba(20,28,24,.6),transparent);border-bottom:1px solid rgba(166,138,86,.25)}
+.work,.skill-box,.fact{background:var(--card)!important;border:1px solid rgba(166,138,86,.32)!important;box-shadow:0 18px 34px rgba(0,0,0,.45)!important}
+.chip,.tag{border-color:rgba(166,138,86,.5);color:#C9A86A;background:rgba(142,35,35,.12)}
+.cloud-div{color:#6E7D72;text-shadow:none}
+footer{background:#070A08;border-top:1px solid rgba(166,138,86,.3)}
+/* 棺材按鈕 */
+.dream-block{height:190px;border-radius:0;clip-path:polygon(28% 0,72% 0,100% 24%,84% 100%,16% 100%,0 24%);background:linear-gradient(160deg,#3A2418,#1E120C 60%,#2C1A10);border:0;box-shadow:none;color:#E6DFCE;transition:transform .5s,filter .5s}
+.dream-block::before{content:"";position:absolute;inset:8px;clip-path:polygon(28% 0,72% 0,100% 24%,84% 100%,16% 100%,0 24%);border:1px solid rgba(201,168,106,.6);background:linear-gradient(180deg,rgba(201,168,106,.12),transparent)}
+.dream-block:hover{transform:translateY(-6px) rotate(-1deg);filter:brightness(1.25);box-shadow:none}
+.dream-block b{text-shadow:0 0 12px rgba(0,0,0,.9)}
+.dream-block span{color:#C9A86A;text-shadow:none}
+.dream-block.open{transform:perspective(600px) rotateY(-38deg) translateY(-8px);filter:brightness(1.5)}
 </style>
 </head>
 <body>
@@ -322,6 +343,9 @@ let musicOn=false;
 function startMusic(){if(musicOn)return;musicOn=true;document.getElementById('bgmusic').innerHTML='<iframe width="1" height="1" src="https://www.youtube.com/embed/UQ9vJ6bUAtU?autoplay=1&loop=1&playlist=UQ9vJ6bUAtU" allow="autoplay" title="背景音樂"></iframe>';document.getElementById('musicBtn').textContent='音樂 ❚❚'}
 function toggleMusic(){if(musicOn){musicOn=false;document.getElementById('bgmusic').innerHTML='';document.getElementById('musicBtn').textContent='音樂 ♪'}else startMusic()}
 document.querySelector('.seal-hit')?.addEventListener('click',startMusic);
+</script>
+<script>
+document.querySelectorAll('.dream-block').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();a.classList.add('open');setTimeout(()=>{document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth'});setTimeout(()=>a.classList.remove('open'),900)},650)}));
 </script>
 </body>
 </html>
