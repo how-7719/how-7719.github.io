@@ -260,6 +260,16 @@ body::before,body::after,.banner::after,section::before,section::after,.hero::be
 .altar .candles{font-size:30px;letter-spacing:2.4em;filter:drop-shadow(0 0 16px rgba(255,150,60,.95))}
 .altar .burner{font-size:54px;filter:drop-shadow(0 0 22px rgba(255,120,50,.9))}
 .altar .table{height:14px;margin:8px auto 0;max-width:520px;background:linear-gradient(90deg,#2A160E,#5A2E18,#2A160E);border-top:2px solid rgba(201,120,70,.7);box-shadow:0 14px 24px rgba(0,0,0,.55)}
+
+/* 吊棺＋祭壇三按鈕 */
+.dream-block{clip-path:none;background:transparent;box-shadow:none;height:210px;justify-content:flex-start}
+.dream-block::before{content:none}
+.dream-block .obj{font-size:76px;line-height:1.15;filter:drop-shadow(0 0 18px rgba(255,120,60,.65));transition:transform .5s}
+.dream-block:hover .obj{transform:translateY(6px) rotate(-2deg)}
+.dream-block.open .obj{transform:rotate(-14deg) translateY(10px)}
+.dream-block b{margin-top:10px}
+.dream-block::after{content:"";width:2px;height:44px;background:linear-gradient(rgba(201,168,106,.9),transparent);order:-1}
+.dream-block:nth-child(2)::after{height:10px;opacity:0}
 </style>
 </head>
 <body>
@@ -287,9 +297,9 @@ body::before,body::after,.banner::after,section::before,section::after,.hero::be
     <h1>楊閔皓</h1>
     <p>今年 20 歲，家住台中，就讀空軍官校。我是一個蠻內向的人，MBTI 是 INFP，平常喜歡聽音樂，最近正在研究怎麼賺錢，也在學習把 AI 工具變成自己的助力。</p>
     <div class="dream-blocks">
-<a class="dream-block" href="#about"><i></i><i></i><i></i><i></i><b>關於我</b><span>ABOUT</span></a>
-<a class="dream-block" href="#skills"><i></i><i></i><i></i><i></i><b>技能</b><span>SKILLS</span></a>
-<a class="dream-block" href="#works"><i></i><i></i><i></i><i></i><b>作品</b><span>WORKS</span></a>
+<a class="dream-block" href="#about"><span class="obj">⚰️</span><b>關於我</b><span>ABOUT</span></a>
+<a class="dream-block" href="#skills"><span class="obj">🪔</span><b>技能</b><span>SKILLS</span></a>
+<a class="dream-block" href="#works"><span class="obj">⚰️</span><b>作品</b><span>WORKS</span></a>
 </div>
   </div>
   <div class="vertical">Don't half ass it</div>
