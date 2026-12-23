@@ -234,5 +234,13 @@ const secs=['about','works','skills'];
 addEventListener('scroll',()=>{let cur='about';secs.forEach(id=>{const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<innerHeight*.45)cur=id});
 document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur))},{passive:true});
 </script>
+<div id="bgmusic" style="position:fixed;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none"></div>
+<button id="musicBtn" onclick="toggleMusic()" style="position:fixed;right:18px;bottom:18px;z-index:60;background:#A8322D;color:#FFF8EC;border:0;border-radius:999px;padding:10px 16px;letter-spacing:.18em;cursor:pointer;box-shadow:0 10px 24px rgba(90,40,35,.3)">音樂 ♪</button>
+<script>
+let musicOn=false;
+function startMusic(){if(musicOn)return;musicOn=true;document.getElementById('bgmusic').innerHTML='<iframe width="1" height="1" src="https://www.youtube.com/embed/UQ9vJ6bUAtU?autoplay=1&loop=1&playlist=UQ9vJ6bUAtU" allow="autoplay" title="背景音樂"></iframe>';document.getElementById('musicBtn').textContent='音樂 ❚❚'}
+function toggleMusic(){if(musicOn){musicOn=false;document.getElementById('bgmusic').innerHTML='';document.getElementById('musicBtn').textContent='音樂 ♪'}else startMusic()}
+document.querySelector('.seal-hit')?.addEventListener('click',startMusic);
+</script>
 </body>
 </html>
