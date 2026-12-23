@@ -107,20 +107,20 @@ const bg=new Image(),zm=new Image(),tb=new Image();bg.src="data:image/png;base64
 let run=false,over=false,score=0,hi=+localStorage.getItem('zombieHi')||0,frame=0,speed=3.2,obs=[],py=205,vy=0,bgx=0,last=0;
 let AC;function beep(f,d=.08){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.value=f;g.gain.value=.05;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
 function reset(){run=true;over=false;score=0;frame=0;speed=3.2;obs=[];py=205;vy=0}
-function jump(){if(over){reset();return}if(!run)reset();if(py>=205){vy=-14;beep(520)}}
+function jump(){if(over){reset();return}if(!run)reset();if(py>=205){vy=-17;beep(520)}}
 document.getElementById('startGame').onclick=reset;c.onclick=jump;
 addEventListener('keydown',e=>{if(e.code==='Space'||e.key==='ArrowUp'){e.preventDefault();jump()}if(e.key==='ArrowDown'){e.preventDefault();if(py<205)vy=Math.max(vy,14)}});
 function loop(t){requestAnimationFrame(loop);x.clearRect(0,0,900,300);
 if(run){frame++;score+=.18;speed=3.2+score/220;bgx=(bgx-speed*.35)%900;
 if(frame%Math.max(48,95-score/8)<1&&Math.random()<.8){const bat=Math.random()<.35;obs.push({x:930,bat,y:bat?150+Math.random()*35:205,w:bat?52:46,h:bat?30:62});if(!bat&&Math.random()<.3)obs.push({x:985,bat:false,y:205,w:46,h:62})}
-vy+=.75;py=Math.min(205,py+vy);obs.forEach(o=>o.x-=speed);obs=obs.filter(o=>o.x>-70);
+vy+=.62;py=Math.min(205,py+vy);obs.forEach(o=>o.x-=speed);obs=obs.filter(o=>o.x>-70);
 if(Math.floor(score)%100===0&&Math.floor(score)!==last){last=Math.floor(score);beep(880,.06)}
 }
 if(bg.complete){x.drawImage(bg,bgx,0,900,300);x.drawImage(bg,bgx+900,0,900,300)}else{x.fillStyle='#241447';x.fillRect(0,0,900,300)}
 x.fillStyle='rgba(10,6,24,.25)';x.fillRect(0,262,900,38);
 if(zm.complete)x.drawImage(zm,55,py-8,72,72);else{x.fillStyle='#5FA83C';x.fillRect(65,py,44,58)}
 obs.forEach(o=>{if(o.bat){x.font='34px serif';x.fillText('🦇',o.x,o.y+28)}else if(tb.complete)x.drawImage(tb,o.x,o.y-8,52,72);else{x.fillStyle='#8A93A3';x.fillRect(o.x,o.y,40,60)}
-if(run&&o.x<118&&o.x+o.w>70&&py+58>o.y&&py<o.y+o.h){run=false;over=true;beep(140,.3);hi=Math.max(hi,Math.floor(score));localStorage.setItem('zombieHi',hi)}});
+if(run&&o.x<118&&o.x+o.w>70&&py+48>o.y&&py<o.y+o.h){run=false;over=true;beep(140,.3);hi=Math.max(hi,Math.floor(score));localStorage.setItem('zombieHi',hi)}});
 x.fillStyle='#E8E4D9';x.font='bold 20px monospace';x.textAlign='right';x.fillText('HI '+hi+'  SCORE '+Math.floor(score),880,32);x.textAlign='left';
 document.getElementById('score').textContent='SCORE '+Math.floor(score)+' / HI '+hi;
 if(over){x.fillStyle='rgba(0,0,0,.55)';x.fillRect(0,0,900,300);x.fillStyle='#A63A32';x.font='bold 48px monospace';x.textAlign='center';x.fillText('GAME OVER',450,140);x.fillStyle='#E8E4D9';x.font='20px sans-serif';x.fillText('按空白鍵或再玩一次',450,180);x.textAlign='left'}
