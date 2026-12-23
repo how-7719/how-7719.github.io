@@ -125,6 +125,14 @@ footer p{color:#A99B85}
 .work:hover{transform:translateY(-6px);box-shadow:0 24px 44px rgba(90,70,45,.16)}
 .links a{position:relative}
 .links a.active::after{content:"";position:absolute;right:-6px;top:-6px;width:10px;height:10px;border-radius:2px;background:#FFF8EC;border:2px solid var(--red)}
+
+/* 電腦版修正 */
+@media(min-width:821px){
+  #cover img{object-fit:contain;background:#F5F0E6}
+  .hero{max-width:1180px;margin:0 auto}
+  nav{padding-left:max(6vw,calc((100vw - 1180px)/2));padding-right:max(6vw,calc((100vw - 1180px)/2))}
+  .banner{max-width:1180px;margin:0 auto}
+}
 </style>
 </head>
 <body>
